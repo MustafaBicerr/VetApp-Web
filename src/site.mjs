@@ -14,28 +14,32 @@ export const URLS = {
 export const MAKER = 'https://mbicer.com.tr';
 export const PHONE = '+90 535 226 54 08';
 export const WA = 'https://wa.me/905352265408?text=' + encodeURIComponent('Merhaba, VetApp hakkında bilgi almak istiyorum.');
-// ───────── KAMPANYA ─────────
-// Rakamlar VetApp admin panelinden alınır. Birkaç günde bir: asOf, clinics, cities güncelle → node build.mjs → push → deploy.
-// Bütün site (ana sayfa bandı, duyuru çubuğu, kampanya sayfası, SSS, şema, llms.txt) bu tek yerden beslenir.
+// ───────── RAKAMLAR VE FİYAT ─────────
+// Klinik/şehir sayıları VetApp admin panelinden alınır. Birkaç günde bir: asOf, clinics, cities güncelle → node build.mjs → push → deploy.
+// Fiyat ve deneme bilgisi PRICING'den gelir; bütün site (duyuru çubuğu, ana sayfa bandı, /fiyatlar, SSS, şema, llms.txt) bu iki yerden beslenir.
+// (Ücretsiz kampanya ve "ilk 500 klinik" hediyesi sona erdi: sitede hiçbir yerde geçmemeli.)
 export const CAMPAIGN = {
   asOf: '2026-11-10',          // rakamların güncel olduğu gün (sitede "… itibarıyla" olarak yazılır)
   clinics: 432,                // VetApp'i kullanan klinik sayısı
   cities: 55,                  // bu kliniklerin bulunduğu şehir sayısı
-  limit: 500,                  // ek hediye (Şubat–Mart 2027) kontenjanı (ilk N klinik)
-  freeUntil: '31 Ocak 2027',   // herkes için tamamen ücretsiz kullanım: bu tarihe kadar (karar 20 a)
-  freeEndIso: '2027-01-31',    // herkes için ücretsiz dönemin son günü (şema için)
-  giftMonths: 'Şubat ve Mart 2027',
-  giftEndIso: '2027-03-31',    // ilk N klinik için ücretsiz dönemin son günü
   launched: 'Mayıs 2026',
 };
+export const PRICING = {
+  monthly: 750,                // aylık plan, TL (KDV dahil)
+  yearly: 7500,                // yıllık plan, TL (KDV dahil): 12 × 750 = 9.000 yerine 7.500 → 2 ay hediye
+  trialDays: 14,               // yeni kliniklere ücretsiz deneme (kart bilgisi istenmez)
+  vat: 'KDV dahil',
+};
+const tl = (n) => `${n.toLocaleString('tr-TR')} ₺`;
+export const PRICE_MONTHLY = tl(PRICING.monthly);        // "750 ₺"
+export const PRICE_YEARLY = tl(PRICING.yearly);          // "7.500 ₺"
+export const PRICE_YEARLY_PER_MONTH = tl(PRICING.yearly / 12); // "625 ₺"
+export const TRIAL_LINE = `${PRICING.trialDays} gün ücretsiz deneme`;
+export const PRICE_LINE = `Aylık ${PRICE_MONTHLY}, yıllık ${PRICE_YEARLY} (${PRICING.vat})`;
 export const STATS = { clinics: CAMPAIGN.clinics, cities: CAMPAIGN.cities, drugs: 1779 };
-export const LEFT = Math.max(0, CAMPAIGN.limit - CAMPAIGN.clinics);
 export const ASOF = trDate(CAMPAIGN.asOf);
-export const CAMPAIGN_PATH = '/ucretsiz-veteriner-programi';
-export const FREE_LINE = `${CAMPAIGN.freeUntil}’ye kadar tamamen ücretsiz`;
-export const GIFT_LINE = LEFT > 0
-  ? `İlk ${CAMPAIGN.limit} kliniğe ${CAMPAIGN.giftMonths} de hediye`
-  : `${CAMPAIGN.limit} kliniklik hediye kontenjanı doldu`;
+export const PRICING_PATH = '/fiyatlar';
+export const OLD_CAMPAIGN_PATH = '/ucretsiz-veteriner-programi'; // eski kampanya sayfası: 301 ile /fiyatlar'a yönlenir (scripts/stage.mjs → _redirects)
 // Mağaza bağlantıları (VetApp Mobil): App Store ve Google Play'de yayında.
 export const APP_STORE = 'https://apps.apple.com/tr/app/vetapp-mobil/id6761138905';
 export const PLAY_STORE = 'https://play.google.com/store/apps/details?id=tr.com.vetapp';
@@ -118,18 +122,18 @@ export const FAQ = [
     group: 'Veteriner programı seçimi',
     items: [
       ['Veteriner programı (veteriner klinik yazılımı) ne işe yarar?', 'Veteriner programı; kliniğin hasta kayıtlarını, randevularını, aşı takvimini, ilaç ve sarf malzeme stoğunu, satışlarını, kasasını ve müşteri/tedarikçi cari hesaplarını tek yerde tutan yazılımdır. Defter, Excel ve hafızaya dayalı takibin yerini alır; hangi ilacın azaldığını, kimin ne kadar borcu olduğunu ve hangi hastanın aşısının geldiğini tek ekranda gösterir.'],
-      ['Ücretsiz veteriner programı var mı?', `Evet. VetApp ${CAMPAIGN.freeUntil}’ye kadar bütün özellikleriyle tamamen ücretsizdir; kart bilgisi istenmez, kurulum gerekmez. Ayrıca kaydolup kullanmaya başlayan ilk ${CAMPAIGN.limit} kliniğe ${CAMPAIGN.giftMonths} aylarını kapsayan 2 aylık ek abonelik hediye edilir (${ASOF} itibarıyla ${CAMPAIGN.clinics} klinik kayıtlı, ${LEFT} yer kaldı).`],
+      ['Veteriner programının ücretsiz deneme sürümü var mı?', `Evet. VetApp yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme sunar; deneme için kart bilgisi istenmez, kurulum gerekmez ve bütün özellikler açıktır. Deneme sonrasında aylık ${PRICE_MONTHLY} ya da yıllık ${PRICE_YEARLY} (${PRICING.vat}) abonelik uygulanır.`],
       ['VetApp büyükbaş ve saha çalışmasına uygun mu?', 'Evet. Mobil uygulama web panelindeki işlemlerin tamamını yapabildiği için çiftlikte, işin bittiği yerde satış, veresiye ve tedavi kaydı girilebilir; kliniğe dönüp bilgisayar başında tekrar yazmak gerekmez.'],
       ['Yeni açılan bir klinik için uygun mu?', 'Evet. Açılış stoğunuzu ve devreden müşteri/tedarikçi bakiyelerinizi ilk gün girersiniz; ilaç kartları 1.779 ilaçlık katalogdan barkodla dolar. Küçük ekipler için tasarlandı, eğitim gerektirmez.'],
     ],
   },
   {
-    group: 'Kampanya ve fiyat',
+    group: 'Fiyat ve deneme',
     items: [
-      [`VetApp ne zamana kadar ücretsiz?`, `VetApp ${CAMPAIGN.freeUntil}’ye kadar herkes için tamamen ücretsizdir. Bu süre boyunca hiçbir ödeme alınmaz, kart bilgisi istenmez ve bütün özellikler açıktır.`],
-      [`İlk ${CAMPAIGN.limit} klinik kampanyası nedir?`, `VetApp’e kaydolup kullanmaya başlayan ilk ${CAMPAIGN.limit} kliniğe ücretsiz dönemin ardından ${CAMPAIGN.giftMonths} aylarını kapsayan 2 aylık ek abonelik hediye edilir. ${ASOF} itibarıyla ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik VetApp kullanıyor; hediyeden yararlanabilecek ${LEFT} yer kaldı.`],
-      ['Kart bilgisi girmem gerekiyor mu?', 'Hayır. Kayıt için yalnızca klinik adı ve iletişim bilgileri yeterlidir; kredi kartı veya ödeme bilgisi istenmez.'],
-      [`${CAMPAIGN.freeUntil}’den sonra ne olacak?`, 'Ücretsiz dönemden sonra sade bir aylık abonelik uygulanacak. Fiyatlar kampanya bitmeden önce bu sitede ve uygulamada açıkça duyurulacak. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam edip etmemeye siz karar verirsiniz.'],
+      ['VetApp’in fiyatı ne kadar?', `VetApp’in aylık planı ${PRICE_MONTHLY}, yıllık planı ${PRICE_YEARLY} (fiyatlar ${PRICING.vat}). Yıllık plan 12 ay yerine 10 aylık bedeldir: 2 ay hediye, yani ayda ${PRICE_YEARLY_PER_MONTH}.`],
+      ['Ücretsiz deneme var mı, kaç gün?', `Evet. Yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme tanımlanır. Deneme süresince bütün özellikler açıktır; kart bilgisi istenmez. Kayıt olmadan önce canlı demoyu da açabilirsiniz.`],
+      ['Deneme bitince hesabımdan otomatik ücret çekilir mi?', 'Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız verileriniz silinmez, ancak hesabınızın erişimi sınırlanabilir (ör. yalnız okuma).'],
+      ['Nasıl ödeme yaparım?', 'Abonelik web panelinden başlatılır ve banka havalesi/EFT ile ödenir: panel size ödeme referans kodunu ve hesap bilgisini gösterir, ödeme onaylanınca abonelik dönemi uzar. Mobil uygulamalarda satın alma yoktur; mobil uygulama yalnız abonelik durumunuzu gösterir.'],
     ],
   },
   {
@@ -182,7 +186,7 @@ export const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'F
 const NAV = [
   ['/ozellikler', 'Özellikler'],
   ['/veteriner-programi', 'Çözümler'],
-  ['/ucretsiz-veteriner-programi', 'Kampanya'],
+  ['/fiyatlar', 'Fiyatlar'],
   ['/blog', 'Blog'],
   ['/depolar', 'İlaç depoları'],
   ['/sss', 'SSS'],
@@ -238,14 +242,14 @@ export function layout(page, body) {
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
-  ${page.path === CAMPAIGN_PATH ? '' : `<a class="announce" href="${CAMPAIGN_PATH}"><span class="gift" aria-hidden="true">${icon('gift')}</span><span><b>${FREE_LINE}.</b> <span class="announce-more">${GIFT_LINE}${LEFT > 0 ? ` · <u>${LEFT} yer kaldı</u>` : ''}</span></span>${arrow}</a>`}
+  ${page.path === PRICING_PATH ? '' : `<a class="announce" href="${PRICING_PATH}"><span class="gift" aria-hidden="true">${icon('clock')}</span><span><b>${TRIAL_LINE}.</b> <span class="announce-more">${PRICE_LINE}</span></span>${arrow}</a>`}
   <header class="site-header" id="top">
     <div class="container">
       <a class="brand" href="/" aria-label="VetApp ana sayfa"><img src="/assets/img/logo_white.png" width="103" height="26" alt="VetApp"></a>
       <nav class="nav" aria-label="Ana menü">${nav}</nav>
       <div class="header-cta">
         <a class="login" href="${URLS.login}">Giriş yap</a>
-        <a class="btn btn--primary btn--sm" href="${URLS.register}">Ücretsiz başla</a>
+        <a class="btn btn--primary btn--sm" href="${URLS.register}">Ücretsiz dene</a>
       </div>
       <button class="menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
     </div>
@@ -253,7 +257,7 @@ export function layout(page, body) {
   <div class="mobile-menu" id="mobile-menu">
     ${mnav}
     <a href="${URLS.login}">Giriş yap</a>
-    <a class="btn btn--primary" href="${URLS.register}">Ücretsiz başla ${arrow}</a>
+    <a class="btn btn--primary" href="${URLS.register}">Ücretsiz dene ${arrow}</a>
     <a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waIcon} WhatsApp’tan yazın</a>
     <p class="mm-foot">Bir MBiCER Yazılım ve Mühendislik ürünüdür</p>
   </div>
@@ -273,12 +277,12 @@ ${body}
         </ul></div>
         <div><h4>Ürün</h4><ul>
           <li><a href="/ozellikler">Özellikler</a></li>
-          <li><a href="${CAMPAIGN_PATH}">Ücretsiz kampanya</a></li>
+          <li><a href="${PRICING_PATH}">Fiyatlar</a></li>
           <li><a href="/blog">Blog</a></li>
           <li><a href="${APP_STORE}" target="_blank" rel="noopener">App Store (iPhone)</a></li>${PLAY_STORE ? `\n          <li><a href="${PLAY_STORE}" target="_blank" rel="noopener">Google Play (Android)</a></li>` : ''}
           <li><a href="${URLS.demo}">Canlı demo</a></li>
           <li><a href="${URLS.login}">Giriş yap</a></li>
-          <li><a href="${URLS.register}">Ücretsiz başla</a></li>
+          <li><a href="${URLS.register}">Ücretsiz dene</a></li>
         </ul></div>
         <div><h4>Destek</h4><ul>
           <li><a href="/sss">Sık sorulan sorular</a></li>
@@ -298,7 +302,7 @@ ${body}
     </div>
   </footer>
   <div class="dock" aria-label="Hızlı işlemler">
-    <a class="btn btn--primary" href="${URLS.register}">${CAMPAIGN.freeUntil}’ye kadar ücretsiz ${arrow}</a>
+    <a class="btn btn--primary" href="${URLS.register}">${TRIAL_LINE} ${arrow}</a>
     <a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp’tan yazın">${waIcon}</a>
   </div>
   <a class="wa-float" href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp’tan yazın">${waIcon}</a>
@@ -355,13 +359,14 @@ export const appLd = {
   audience: { '@type': 'BusinessAudience', audienceType: 'Veteriner klinikleri, veteriner hekimler, pet shop ve saha veterinerleri' },
   datePublished: '2026-05',
   offers: [
-    { '@type': 'Offer', name: `${CAMPAIGN.freeUntil}’ye kadar tamamen ücretsiz kullanım`, price: '0', priceCurrency: 'TRY', priceValidUntil: CAMPAIGN.freeEndIso,
-      availability: 'https://schema.org/InStock', eligibleRegion: { '@type': 'Country', name: 'TR' }, url: SITE + CAMPAIGN_PATH,
-      description: `Bütün özellikler ${CAMPAIGN.freeUntil}’ye kadar ücretsiz. Kart bilgisi gerekmez, kurulum yok.` },
-    { '@type': 'Offer', name: `İlk ${CAMPAIGN.limit} kliniğe 2 ay ek hediye abonelik (${CAMPAIGN.giftMonths})`, price: '0', priceCurrency: 'TRY', priceValidUntil: CAMPAIGN.giftEndIso,
-      availability: LEFT > 0 ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/SoldOut', eligibleRegion: { '@type': 'Country', name: 'TR' }, url: SITE + CAMPAIGN_PATH,
-      inventoryLevel: { '@type': 'QuantitativeValue', value: LEFT },
-      description: `Kaydolup kullanan ilk ${CAMPAIGN.limit} kliniğe ${CAMPAIGN.giftMonths} ücretsiz. ${ASOF} itibarıyla ${CAMPAIGN.clinics} klinik kayıtlı, ${LEFT} yer kaldı.` },
+    { '@type': 'Offer', name: 'VetApp aylık plan', price: String(PRICING.monthly), priceCurrency: 'TRY',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: String(PRICING.monthly), priceCurrency: 'TRY', valueAddedTaxIncluded: true, billingDuration: 'P1M', unitCode: 'MON' },
+      availability: 'https://schema.org/InStock', eligibleRegion: { '@type': 'Country', name: 'TR' }, url: SITE + PRICING_PATH,
+      description: `Aylık ${PRICE_MONTHLY} (${PRICING.vat}). Yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme; kart bilgisi gerekmez.` },
+    { '@type': 'Offer', name: 'VetApp yıllık plan (2 ay hediye)', price: String(PRICING.yearly), priceCurrency: 'TRY',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: String(PRICING.yearly), priceCurrency: 'TRY', valueAddedTaxIncluded: true, billingDuration: 'P1Y', unitCode: 'ANN' },
+      availability: 'https://schema.org/InStock', eligibleRegion: { '@type': 'Country', name: 'TR' }, url: SITE + PRICING_PATH,
+      description: `Yıllık ${PRICE_YEARLY} (${PRICING.vat}); 12 ay yerine 10 aylık bedel, yani 2 ay hediye. Yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme.` },
   ],
   publisher: { '@id': ORG_ID }, provider: { '@id': ORG_ID },
 };
@@ -385,17 +390,17 @@ export const pageHero = (crumb, h1, lede, extra = '') => {
     </section>`;
 };
 
-export const finalCta = (title = `${CAMPAIGN.freeUntil}’ye kadar tamamen ücretsiz.`, text = `Kart bilgisi yok, kurulum yok. ${LEFT > 0 ? `İlk ${CAMPAIGN.limit} kliniğe ${CAMPAIGN.giftMonths} de hediye: şu an ${LEFT} yer kaldı.` : 'Beş dakikada ilk randevunuzu açın.'}`) => `
+export const finalCta = (title = `${TRIAL_LINE}, sonra aylık ${PRICE_MONTHLY}.`, text = `Kart bilgisi yok, kurulum yok. Yıllık planda ${PRICE_YEARLY} (${PRICING.vat}); 2 ay hediye.`) => `
     <section class="sec final" data-final>
       <div class="container">
         <span class="tag reveal">Hemen başlayın</span>
         <h2 class="reveal d1">${title}</h2>
         <p class="lede reveal d2">${text}</p>
         <div class="actions reveal d3">
-          <a class="btn btn--primary" href="${URLS.register}">Ücretsiz başla ${arrow}</a>
+          <a class="btn btn--primary" href="${URLS.register}">Ücretsiz dene ${arrow}</a>
           <a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waIcon} WhatsApp’tan sorun</a>
         </div>
-        <p class="note reveal d3"><span>Kart gerekmez</span><span>Kurulum yok</span><span><a href="${CAMPAIGN_PATH}" style="text-decoration:underline">Kampanya detayları</a></span><span><a href="${URLS.demo}" style="text-decoration:underline">Demoyu kayıtsız açın</a></span></p>
+        <p class="note reveal d3"><span>Kart gerekmez</span><span>Kurulum yok</span><span><a href="${PRICING_PATH}" style="text-decoration:underline">Fiyatlar</a></span><span><a href="${URLS.demo}" style="text-decoration:underline">Demoyu kayıtsız açın</a></span></p>
         <div class="reveal d3">${storeBadges('center')}</div>
         <p class="asof reveal d3">Rakamlar ${ASOF} itibarıyla güncel bilgilerdir.</p>
       </div>
@@ -461,45 +466,48 @@ const SCREENS = [
     </div>${appNav(0)}</div>`,
 ];
 
-// ───────── kampanya bileşenleri ─────────
-const pct = Math.min(100, Math.round((CAMPAIGN.clinics / CAMPAIGN.limit) * 100));
-export const campaignProgress = () => `<div class="camp-progress" role="img" aria-label="${CAMPAIGN.limit} kliniklik kontenjanın ${CAMPAIGN.clinics} tanesi doldu, ${LEFT} yer kaldı">
-            <div class="cp-top"><span><b>${CAMPAIGN.clinics}</b> / ${CAMPAIGN.limit} klinik</span><span class="cp-left">${LEFT > 0 ? `${LEFT} yer kaldı` : 'Kontenjan doldu'}</span></div>
-            <div class="cp-bar"><i style="width:${pct}%"></i></div>
-            <small>${ASOF} itibarıyla güncel bilgilerdir · ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik VetApp kullanıyor</small>
-          </div>`;
-// Ana sayfada hero'nun hemen altı ve kampanya sayfası
-export const campaignBand = ({ heading = true } = {}) => `
+// ───────── fiyat bileşenleri ─────────
+// Ana sayfada hero'nun hemen altı ve /fiyatlar sayfası: deneme + aylık + yıllık plan kartları
+export const pricingBand = ({ heading = true } = {}) => `
     <section class="camp" aria-labelledby="camp-h">
       <div class="container">
         ${heading ? `<div class="camp-head reveal">
-          <span class="tag">Kampanya · ${ASOF} itibarıyla</span>
-          <h2 id="camp-h">${CAMPAIGN.freeUntil}’ye kadar <span class="hl">tamamen ücretsiz.</span></h2>
-          <p class="lede">Bu kadar kısa sürede ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} kliniğe ulaşmamızın en büyük sebebi bu: VetApp şu an bütün özellikleriyle ücretsiz. Kart bilgisi yok, gizli ücret yok.</p>
+          <span class="tag">Fiyatlar</span>
+          <h2 id="camp-h">${PRICING.trialDays} gün <span class="hl">ücretsiz deneyin.</span></h2>
+          <p class="lede">${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik VetApp kullanıyor. Önce ${PRICING.trialDays} gün ücretsiz deneyin; kart bilgisi istenmez. Beğenirseniz tek bir sade abonelikle devam edin: bütün modüller, web paneli ve mobil uygulamalar dahil.</p>
         </div>` : ''}
-        <div class="camp-grid">
+        <div class="camp-grid three">
           <div class="camp-card reveal">
-            <span class="ic">${icon('check')}</span>
-            <h3>${CAMPAIGN.freeUntil}’ye kadar herkese ücretsiz</h3>
-            <p>Kaydolan her klinik ${CAMPAIGN.freeUntil}’ye kadar VetApp’in bütün özelliklerini ücretsiz kullanır. Kart bilgisi istenmez, hiçbir ödeme alınmaz.</p>
+            <span class="ic">${icon('clock')}</span>
+            <h3>${PRICING.trialDays} gün ücretsiz deneme</h3>
+            <p class="price">0 ₺ <small>/ ${PRICING.trialDays} gün</small></p>
+            <p>Yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme tanımlanır. Bütün özellikler açıktır; kart bilgisi istenmez, otomatik ücret çekilmez.</p>
           </div>
-          <div class="camp-card hot reveal d1">
+          <div class="camp-card reveal d1">
+            <span class="ic">${icon('calendar')}</span>
+            <h3>Aylık plan</h3>
+            <p class="price">${PRICE_MONTHLY} <small>/ ay</small></p>
+            <p class="vat">${PRICING.vat}</p>
+            <p>Her ay yenilenir; ihtiyacınız kadar kullanın.</p>
+          </div>
+          <div class="camp-card hot reveal d2">
             <span class="ic">${icon('gift')}</span>
-            <h3>İlk ${CAMPAIGN.limit} kliniğe +2 ay hediye</h3>
-            <p>Kaydolup kullanmaya başlayan ilk ${CAMPAIGN.limit} kliniğe ${CAMPAIGN.giftMonths} aylarını kapsayan 2 aylık ek abonelik de hediye.</p>
-            ${campaignProgress()}
+            <h3>Yıllık plan · 2 ay hediye</h3>
+            <p class="price">${PRICE_YEARLY} <small>/ yıl</small></p>
+            <p class="vat">${PRICING.vat} · ayda ${PRICE_YEARLY_PER_MONTH}</p>
+            <p>12 ay yerine 10 aylık bedel: ${tl(PRICING.monthly * 12 - PRICING.yearly)} tasarruf.</p>
           </div>
         </div>
         <div class="actions camp-actions reveal d2">
-          <a class="btn btn--primary" href="${URLS.register}">Ücretsiz kaydol ${arrow}</a>
-          ${heading ? `<a class="btn btn--ghost" href="${CAMPAIGN_PATH}">Kampanya detayları</a>` : `<a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waIcon} WhatsApp’tan sorun</a>`}
+          <a class="btn btn--primary" href="${URLS.register}">${PRICING.trialDays} gün ücretsiz dene ${arrow}</a>
+          ${heading ? `<a class="btn btn--ghost" href="${PRICING_PATH}">Fiyat ayrıntıları</a>` : `<a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waIcon} WhatsApp’tan sorun</a>`}
         </div>
       </div>
     </section>`;
-// Çözüm sayfalarında başlığın altındaki kısa kampanya şeridi
-export const campaignStrip = () => `
-    <a class="camp-strip" href="${CAMPAIGN_PATH}">
-      <span class="container"><span class="gift" aria-hidden="true">${icon('gift')}</span><span><b>${FREE_LINE}, kart bilgisi yok.</b> ${GIFT_LINE}${LEFT > 0 ? ` (${LEFT} yer kaldı)` : ''}. <small>${ASOF} itibarıyla</small></span>${arrow}</span>
+// Çözüm sayfalarında başlığın altındaki kısa fiyat şeridi
+export const priceStrip = () => `
+    <a class="camp-strip" href="${PRICING_PATH}">
+      <span class="container"><span class="gift" aria-hidden="true">${icon('clock')}</span><span><b>${TRIAL_LINE}, kart bilgisi yok.</b> ${PRICE_LINE}.</span>${arrow}</span>
     </a>`;
 
 // Ana sayfadaki "Blogdan" bölümü: en yeni üç yazı. Yazı yoksa bölüm hiç basılmaz.
@@ -526,9 +534,9 @@ export const pages = [];
 // — Ana sayfa —
 pages.push({
   file: 'index.html', path: '/', changefreq: 'weekly', priority: '1.0',
-  title: 'VetApp: Ücretsiz Veteriner Klinik Programı – Stok, Cari, Aşı',
-  ogTitle: `VetApp – ${CAMPAIGN.freeUntil}’ye kadar tamamen ücretsiz veteriner klinik programı`,
-  description: `${CAMPAIGN.freeUntil}’ye kadar tamamen ücretsiz veteriner klinik programı: ilaç stok, veresiye ve cari, aşı, randevu, satış ve kasa. ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik kullanıyor.`,
+  title: 'VetApp Veteriner Programı: Stok, Cari, Aşı – 14 Gün Ücretsiz',
+  ogTitle: `VetApp – veteriner klinik programı: ${PRICING.trialDays} gün ücretsiz deneme`,
+  description: `Veteriner klinik programı: ilaç stok, veresiye ve cari, aşı, randevu, satış ve kasa. ${PRICING.trialDays} gün ücretsiz deneme, sonra aylık ${PRICE_MONTHLY} (${PRICING.vat}). ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik kullanıyor.`,
   ld: [orgLd, siteLd, appLd, faqLd(HOME_FAQ)],
   body: () => `
     <section class="hero">
@@ -538,10 +546,10 @@ pages.push({
           <h1><span class="tag h1-kicker">Veteriner klinik programı</span>Kliniğinizin bütün günü, <span class="soft">tek uygulamada.</span></h1>
           <p class="lede">İlaç stoğu, veresiye ve cari, aşı, randevu, satış ve kasa. Telefonda, tablette, bilgisayarda.</p>
           <div class="actions" data-hero-cta>
-            <a class="btn btn--primary" href="${URLS.register}">Ücretsiz başla ${arrow}</a>
+            <a class="btn btn--primary" href="${URLS.register}">Ücretsiz dene ${arrow}</a>
             <a class="btn btn--ghost" href="${URLS.demo}">${icon('play')} Demoyu aç</a>
           </div>
-          <p class="hero-note"><span>${icon('check')} ${CAMPAIGN.freeUntil}’ye kadar ücretsiz</span><span>${icon('check')} Kart gerekmez</span><span>${icon('check')} Kurulum yok</span><span>${icon('check')} Türkçe destek</span></p>
+          <p class="hero-note"><span>${icon('check')} ${TRIAL_LINE}</span><span>${icon('check')} Kart gerekmez</span><span>${icon('check')} Kurulum yok</span><span>${icon('check')} Türkçe destek</span></p>
         </div>
         <div class="hero-visual">
           ${phoneImg('m-dashboard', 'VetApp mobil uygulaması: günlük kasa, alacak ve randevu özeti', { eager: true })}
@@ -560,7 +568,7 @@ pages.push({
         </div>
       </div>
     </section>
-${campaignBand()}
+${pricingBand()}
 
     <section class="story" id="bir-gun" data-story aria-labelledby="story-h">
       <div class="container story-intro">
@@ -714,7 +722,7 @@ pages.push({
   title: 'Özellikler – VetApp Veteriner Klinik Programı',
   description: 'VetApp veteriner programının özellikleri: hasta ve randevu takibi, SOAP muayene, aşı takibi, hızlı satış, kasa, SKT’li ilaç stok takibi, alım faturası, cari ve veresiye, gün sonu paneli.',
   ld: [crumbLd('Özellikler', '/ozellikler')],
-  body: () => `${pageHero('Özellikler', 'Bir kliniğin ihtiyacı olan her şey. <span class="soft">Tek uygulamada.</span>', 'Randevudan kasaya, VetApp’in bütün modülleri.')}${campaignStrip()}
+  body: () => `${pageHero('Özellikler', 'Bir kliniğin ihtiyacı olan her şey. <span class="soft">Tek uygulamada.</span>', 'Randevudan kasaya, VetApp’in bütün modülleri.')}${priceStrip()}
     <div class="light">
       <div class="container">
 ${MODULES.map((m) => `      <section class="module" id="${m.id}">
@@ -761,7 +769,7 @@ pages.push({
             <li>Klinikleriniz stok ve ödemelerini düzenli tutar.</li>
             <li>${STATS.drugs.toLocaleString('tr-TR')} ilaçlık katalog hazır; barkodla saniyeler içinde kart açılır.</li>
             <li>Hangi klinik sizin aracılığınızla geldi, kayıtta bellidir.</li>
-            <li>Kurulum yok; klinikler ${CAMPAIGN.freeUntil}’ye kadar tamamen ücretsiz kullanır, ilk ${CAMPAIGN.limit} kliniğe 2 ay (Şubat–Mart 2027) da hediye.</li>
+            <li>Kurulum yok; klinikler ${PRICING.trialDays} gün ücretsiz dener, sonra aylık ${PRICE_MONTHLY} ya da yıllık ${PRICE_YEARLY} (${PRICING.vat}).</li>
           </ul>
         </div>
         <div class="reveal d1">${frame('tedarikciler', 'VetApp tedarikçi cari ekranı', 'panel.vetapp.com.tr/#/accounts/suppliers')}</div>
@@ -786,9 +794,9 @@ pages.push({
 pages.push({
   file: 'sss.html', path: '/sss', changefreq: 'monthly', priority: '0.7',
   title: 'Sık Sorulan Sorular – VetApp Veteriner Programı',
-  description: 'Veteriner programı ve VetApp hakkında sık sorulan sorular: 31 Ocak 2027’ye kadar ücretsiz kampanya, cihaz desteği, büyükbaş kullanımı, aşı takibi, stok SKT uyarıları, veresiye yönetimi ve veri güvenliği.',
+  description: 'Veteriner programı ve VetApp hakkında sık sorulan sorular: fiyat ve 14 gün ücretsiz deneme, cihaz desteği, büyükbaş kullanımı, aşı takibi, stok SKT uyarıları, veresiye yönetimi ve veri güvenliği.',
   ld: [crumbLd('Sık sorulan sorular', '/sss'), faqLd(FAQ.flatMap((g) => g.items))],
-  body: () => `${pageHero('Sık sorulan sorular', 'Aklınıza takılanlar.', `Bulamadığınız bir cevap mı var? <a href="${WA}" target="_blank" rel="noopener" style="color:var(--blue2)">WhatsApp’tan sorun</a>.`)}${campaignStrip()}
+  body: () => `${pageHero('Sık sorulan sorular', 'Aklınıza takılanlar.', `Bulamadığınız bir cevap mı var? <a href="${WA}" target="_blank" rel="noopener" style="color:var(--blue2)">WhatsApp’tan sorun</a>.`)}${priceStrip()}
     <section class="sec light">
       <div class="container" style="max-width:860px">
 ${FAQ.map((g) => `        <section class="faq-group reveal"><h2>${esc(g.group)}</h2>${faqHtml(g.items)}</section>`).join('\n')}
@@ -839,7 +847,7 @@ pages.push(legal({
 }));
 pages.push(legal({
   file: 'kullanim-sartlari.html', path: '/kullanim-sartlari', title: 'Kullanım Şartları', h1: 'Kullanım şartları',
-  description: 'VetApp kullanım şartları: hesap, kampanya ve abonelik, ödeme, veriler ve kişisel veriler, yedekleme, hesap silme, sorumluluk sınırı ve uyuşmazlık.',
+  description: 'VetApp kullanım şartları: hesap, deneme ve abonelik, ödeme, veriler ve kişisel veriler, yedekleme, hesap silme, sorumluluk sınırı ve uyuşmazlık.',
   meta: `Sürüm ${LEGAL.surum} · Son güncelleme: ${LEGAL_DATE}`, sections: () => sartlarSections(LEGAL),
 }));
 // Google Play “hesap silme web adresi”: https://www.vetapp.com.tr/hesap-silme (backend'deki yeni akış canlıya çıkınca doğru olur: README yayın sırası)

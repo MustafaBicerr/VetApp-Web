@@ -30,5 +30,9 @@ fs.writeFileSync(path.join(out, '_headers'), `/*
 /assets/*
   Cache-Control: public, max-age=604800
 `);
+// Eski kampanya sayfası (ücretsiz kampanya sona erdi) → fiyatlar sayfası. Cloudflare statik varlıklar _redirects dosyasını okur.
+fs.writeFileSync(path.join(out, '_redirects'), `/ucretsiz-veteriner-programi /fiyatlar 301
+/ucretsiz-veteriner-programi.html /fiyatlar 301
+`);
 const count = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(d, e.name)) : 1), 0);
 console.log(`dist/ hazır: ${count(out)} dosya`);
