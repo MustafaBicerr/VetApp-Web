@@ -18,7 +18,7 @@ node ../.../serve       # (yerel önizleme için herhangi bir statik sunucu; tem
 - Geri dönüş: Cloudflare → Workers Routes → `www.vetapp.com.tr/*` rotası silinirse www istekleri yeniden sunucuya gider (eski dağıtım: `ssh vetapp-prod 'bash /root/vetapp_production/backend/scripts/deploy-server.sh web'`).
 - SEO: her sayfada canonical, OG/Twitter, JSON-LD (Organization, WebSite, SoftwareApplication, FAQPage, BreadcrumbList); sitemap `build.mjs` ile üretilir.
 - Blog yazısı ekleme: `content/blog/README.md`. SEO yol haritası ve deploy sonrası yapılacaklar: `docs/SEO-PLAN.md`.
-- **Kampanya rakamlarını güncelleme** (birkaç günde bir): `src/site.mjs` → `CAMPAIGN` içinde `asOf` (tarih), `clinics`, `cities` değerlerini admin panelindeki güncel sayılarla değiştirin → `node build.mjs` → commit + push → deploy. Kalan yer (500 − klinik), duyuru çubuğu, ana sayfa bandı, kampanya sayfası (`/ucretsiz-veteriner-programi`), SSS, şema ve llms.txt kendiliğinden güncellenir. Kontenjan dolunca metinler "kontenjan doldu" olarak değişir.
+- **Rakamları ve fiyatı güncelleme**: klinik/şehir sayıları ve tarih `src/site.mjs` → `CAMPAIGN` (`asOf`, `clinics`, `cities`; birkaç günde bir admin panelindeki güncel sayılarla değiştirin); fiyat ve deneme süresi aynı dosyada `PRICING` (`monthly`, `yearly`, `trialDays`, KDV dahil). Ardından `node build.mjs` → commit + push → deploy. Duyuru çubuğu, ana sayfa fiyat bandı, `/fiyatlar` sayfası, SSS, şema (Offer) ve llms.txt kendiliğinden güncellenir. Ücretsiz kampanya ve "ilk 500 klinik" hediyesi sona erdi; sitede geçmemeli. Eski `/ucretsiz-veteriner-programi` adresi `scripts/stage.mjs` içindeki `_redirects` ile `/fiyatlar`'a 301 yönlenir.
 
 ## Hukuk metinleri ve yer tutucular (`src/legal.mjs`)
 

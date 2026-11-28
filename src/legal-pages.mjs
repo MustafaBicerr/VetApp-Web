@@ -63,7 +63,7 @@ export function gizlilikSections(L = LEGAL) {
     ['İletişim ve destek', 'Web sitesi formu ve uygulama içi geri bildirim: ad, e-posta, telefon, kurum, mesaj, gönderildiği sayfa, IP ve tarayıcı bilgisi', 'Sizin gönderdiğiniz form'],
     ['İş ortağı (depo)', 'Yetkili kişi adı, e-posta, telefon, komisyon bilgisi', 'Başvuru formu ve görüşme'],
     ['Ürün iyileştirme', 'Kliniğinizin ürün–barkod eşleştirmeleri (Bölüm 8)', 'Barkodu ürüne bağladığınızda otomatik'],
-    ['Hizmet e-postaları', 'Doğrulama ve şifre sıfırlama kodları, hesap silme bildirimleri, günlük özet (Ayarlar’dan kapatılabilir). Günlük özette kliniğinizin randevu ve aşı listesindeki hasta (hayvan) ve hasta sahibi adları ile randevu saatleri yer alır; telefon ve T.C. kimlik numarası yer almaz. Özet yalnızca kliniğin yönetici kullanıcısına gönderilir', 'Sizin işleminize bağlı otomatik'],
+    ['Hizmet e-postaları', 'Doğrulama ve şifre sıfırlama kodları, hesap silme bildirimleri, günlük ve haftalık özet (ikisi de Ayarlar’dan ayrı ayrı kapatılabilir). Özetlerde kliniğinizin randevu ve aşı listesindeki hasta (hayvan) ve hasta sahibi adları ile randevu saatleri yer alır; telefon ve T.C. kimlik numarası yer almaz. Özetler yalnızca kliniğin yönetici kullanıcısına gönderilir', 'Sizin işleminize bağlı otomatik'],
   ]) + p('Özel nitelikli kişisel veri (sağlık, biyometrik vb.) toplamayı amaçlamayız. Hayvan sağlık kayıtları (aşı, muayene) kişisel veri değildir; ancak klinik notlarına bir kişiye ait bilgi yazılırsa o kısım klinik verisidir (Bölüm 4). Lütfen hayvan sahibine ait sağlık bilgisi yazmayın.');
 
   const s3 = table(['Amaç', 'Hukuki sebep'], [
@@ -72,7 +72,7 @@ export function gizlilikSections(L = LEGAL) {
     ['Mali ve vergisel kayıtları yasal süre saklamak', 'Hukuki yükümlülük (5/2-ç): TTK md. 82, VUK md. 253'],
     ['Güvenlik, kötüye kullanımın önlenmesi, denetim izi, hata ayıklama, yedekleme', 'Meşru menfaat (5/2-f)'],
     ['Destek taleplerini ve KVKK başvurularını yanıtlamak', 'Sözleşmenin ifası (5/2-c); meşru menfaat (5/2-f); hukuki yükümlülük (5/2-ç)'],
-    ['Hizmet bildirimleri (doğrulama kodu, şifre sıfırlama, silme bildirimi, günlük özet)', 'Sözleşmenin ifası (5/2-c)'],
+    ['Hizmet bildirimleri (doğrulama kodu, şifre sıfırlama, silme bildirimi, günlük ve haftalık özet)', 'Sözleşmenin ifası (5/2-c)'],
     ['Hakkın tesisi, kullanılması veya korunması, yasal taleplere yanıt', 'Md. 5/2-e; md. 5/2-a/ç'],
     ['Ortak ilaç kataloğunun iyileştirilmesi (barkod katkısı)', 'Meşru menfaat (5/2-f)'],
     ['İş ortağı (depo) programının yürütülmesi', 'Sözleşmenin ifası (5/2-c); meşru menfaat (5/2-f)'],
@@ -82,7 +82,7 @@ export function gizlilikSections(L = LEGAL) {
     ul([
       'Hangi verinin toplanacağına ve neden toplanacağına <strong>klinik</strong> karar verir; hayvan sahiplerini aydınlatmak ve gerekirse rıza almak kliniğin görevidir. Kliniklere talep üzerine örnek aydınlatma metni sunarız.',
       'VetApp bu veriyi yalnızca hizmeti sağlamak için, kliniğin talimatıyla işler; kendi amaçları için kullanmaz, başka kliniğe göstermez. Her kliniğin verisi mantıksal olarak ayrılır (her kayıt klinik kimliğiyle işaretlidir, sorgular klinikle sınırlıdır); kullanıcılar rollerine göre (yönetici, veteriner, kasiyer, asistan) yetkilendirilir.',
-      'Kliniğin yöneticisine her sabah giden <strong>günlük özet e-postası</strong> hayvan sahibi adlarını da içerebilir; bu e-posta, e-posta hizmet sağlayıcımız üzerinden (Bölüm 5, yurt dışı) gönderilir. Özeti Ayarlar’dan kapatabilirsiniz; hayvan sahiplerini aydınlatırken bunu da dikkate almanız önerilir.',
+      'Kliniğin yöneticisine her sabah giden <strong>günlük özet e-postası</strong> ile her Pazar akşamı giden <strong>haftalık özet e-postası</strong> hayvan sahibi adlarını da içerebilir; bu e-postalar, e-posta hizmet sağlayıcımız üzerinden (Bölüm 5, yurt dışı) gönderilir. Özetleri Ayarlar’dan ayrı ayrı kapatabilirsiniz; hayvan sahiplerini aydınlatırken bunu da dikkate almanız önerilir.',
       'Kliniğiniz hesabını silerse veriler Bölüm 12’deki gibi silinir/anonimleşir.',
     ]);
 
@@ -91,7 +91,7 @@ export function gizlilikSections(L = LEGAL) {
     : 'Sağlayıcının verdiği kimlik numarası ve e-posta';
   const s5 = p('Kişisel verileri satmaz ve reklam amacıyla paylaşmayız. Paylaşım şunlarla sınırlıdır:') + table(['Alıcı', 'Amaç', 'Veri', 'Ülke'], [
     ['Barındırma: Hetzner (Hetzner Online GmbH)', 'Uygulama, veritabanı, dosyalar ve yerel yedeklerin barındırılması', 'Tüm hesap ve klinik verisi', 'Finlandiya (şirket merkezi Almanya)'],
-    ['E-posta gönderimi: Resend', 'Doğrulama kodu, şifre sıfırlama, bildirim ve günlük özet e-postaları', 'Alıcı e-posta adresi, ad, e-posta içeriği (günlük özette kliniğin hasta ve hasta sahibi adları dahil)', 'ABD'],
+    ['E-posta gönderimi: Resend', 'Doğrulama kodu, şifre sıfırlama, bildirim ile günlük ve haftalık özet e-postaları', 'Alıcı e-posta adresi, ad, e-posta içeriği (özetlerde kliniğin hasta ve hasta sahibi adları dahil)', 'ABD'],
     ...(k.r2 ? [['Sunucu dışı yedek: Cloudflare R2', 'Felaket kurtarma; yedekler şifrelenerek gönderilir', 'Şifreli veritabanı dökümü, yüklenen dosyalar ve sunucu yapılandırma kopyası', `${e(L.r2Konumu)} (Cloudflare, Inc., ABD merkezli)`]] : []),
     ...(k.sentry ? [['Hata izleme: Sentry', 'Uygulama hatalarının tespiti', 'Hata ayrıntısı, cihaz/tarayıcı türü, kullanıcı ve klinik kimliği (e-posta/ad gönderilmez), IP adresi', e(L.sentryBolgesi)]] : []),
     ['Cloudflare (DNS, tanıtım sitesi, Web Analytics)', 'Siteyi sunma, güvenlik, çerezsiz toplu ziyaret istatistiği', 'IP ve tarayıcı bilgisi (ağ düzeyinde)', 'Küresel (ABD merkezli)'],
@@ -127,6 +127,7 @@ export function gizlilikSections(L = LEGAL) {
     ['E-posta doğrulama ve şifre sıfırlama kodları, giriş biletleri', 'Süre bitiminden (kodlar 15 dakika geçerlidir) en geç 1 gün sonra silinir. Doğrulaması tamamlanmamış kayıt başvurusunun geçici verileri (ad, telefon, e-posta, adres, parola özeti) de bu kayıtla birlikte silinir'],
     ['Çift gönderim koruma kayıtları (işlem yanıtının geçici kopyası dahil)', '2 gün'],
     ['Günlük özet gönderim kaydı', '7 gün'],
+    ['Haftalık özet gönderim kaydı', '60 gün'],
     ['Denetim (işlem) kayıtları', 'Hesap açıkken; klinik silmede IP ve içerik silinir, işlem türü kalır'],
     ['İletişim formu ve destek mesajları', iletisimSure],
     ['Uygulama ve sunucu günlükleri', 'Boyut sınırıyla dönüşümlü tutulur; kalıcı arşivlenmez'],
@@ -172,7 +173,7 @@ export function gizlilikSections(L = LEGAL) {
     p('Klinik verisiyle ilgili (hayvan sahibi olarak) taleplerinizi ilgili kliniğe yapın; kliniğe yardımcı oluruz.');
 
   const s16 = p('Hizmet veteriner klinikleri ve iş ortaklarına yöneliktir; 18 yaş altı kişilere yönelik değildir. Bu politika değiştiğinde yeni sürüm ve tarih ile yayımlanır; önemli değişiklikleri uygulama içinden veya e-postayla bildiririz. Kullanım şartları için bkz. <a href="/kullanim-sartlari">Kullanım Şartları</a>.') +
-    p(`<strong>Sürüm geçmişi:</strong> ${e(L.surum)} (${e(trDate(L.guncellemeIso))}): kodla çapraz doğrulama düzeltmeleri; 2.0 (17 Kasım 2026): gerçek veri akışlarına göre baştan yazıldı; 1.0 (Kasım 2026): ilk metin.`);
+    p(`<strong>Sürüm geçmişi:</strong> ${e(L.surum)} (${e(trDate(L.guncellemeIso))}): haftalık özet e-postası eklendi; 2.0.1 (24 Kasım 2026): kodla çapraz doğrulama düzeltmeleri; 2.0 (17 Kasım 2026): gerçek veri akışlarına göre baştan yazıldı; 1.0 (Kasım 2026): ilk metin.`);
 
   return [
     section('Kısaca', kisaca),
@@ -213,11 +214,11 @@ export function sartlarSections(L = LEGAL) {
       'Bir kişi birden fazla klinik adına tek hesap paylaşmamalı; bir hesap birden fazla kişi tarafından ortak kullanılmamalıdır.',
       '“Canlı demo” hesabı herkese açıktır: demo hesaba <strong>gerçek müşteri veya kişisel veri girmeyin</strong>; demo verisi istediğimiz zaman sıfırlanabilir.',
     ])),
-    section('3. Kampanya, abonelik ve ödeme',
-      p('<strong>3.1 Kampanya.</strong> Kampanya süresince VetApp’in tüm özellikleri ücretsizdir: <strong>31 Ocak 2027’ye kadar bütün kliniklere</strong>; ilk 500 kliniğe ek olarak <strong>31 Mart 2027’ye kadar</strong> (bitiş tarihleri İstanbul saatiyle günün sonudur). “İlk 500” sayımı kayıt sırasına göre yapılır; demo, pasif veya silinmiş hesaplar ile test amaçlı açılmış hesaplar sayıma dahil değildir. Bu sürede ödeme ve kart bilgisi istenmez; kampanya bitince hesabınızdan otomatik ücret çekilmez, devam etmek için siz abonelik başlatırsınız.') +
-      p('<strong>3.2 Abonelik ve fiyat.</strong> Kampanya sonrasında aylık ve yıllık abonelik uygulanır. Fiyatlar ve KDV durumu (dahil/hariç) <strong>en geç 31 Aralık 2026’da</strong> sitede ve uygulamada duyurulur. Fiyat değişiklikleri yürürlüğe girmeden <strong>en az 30 gün önce</strong> sitede, uygulama içinde ve/veya e-postayla bildirilir.') +
+    section('3. Deneme, abonelik ve ödeme',
+      p('<strong>3.1 Ücretsiz deneme.</strong> Yeni kayıt olan kliniklere <strong>14 gün ücretsiz deneme</strong> tanımlanır; deneme süresince VetApp’in tüm özellikleri açıktır. Bu sürede ödeme ve kart bilgisi istenmez; deneme bitince hesabınızdan otomatik ücret çekilmez, devam etmek için siz abonelik başlatırsınız.') +
+      p('<strong>3.2 Abonelik ve fiyat.</strong> Abonelik aylık ve yıllık planlarla sunulur: <strong>aylık 750 ₺</strong>, <strong>yıllık 7.500 ₺</strong> (yıllık plan 12 ay yerine 10 aylık bedeldir: 2 ay hediye). Fiyatlara <strong>KDV dahildir</strong>. Fiyat değişiklikleri yürürlüğe girmeden <strong>en az 30 gün önce</strong> sitede, uygulama içinde ve/veya e-postayla bildirilir.') +
       p(`<strong>3.3 Ödeme.</strong> Abonelik şu an yalnızca <strong>web panelinden</strong> başlatılır ve <strong>banka havalesi/EFT</strong> ile ödenir: panel, ödeme referans kodunu ve hesap bilgisini gösterir; ödeme açıklamasına VetApp’e kayıt olurken girdiğiniz telefon numarasını yazmanız istenir (ödeme bu numarayla eşleştirilir) ve ödeme VetApp tarafından kontrol edilip onaylandığında abonelik dönemi uzar. Kart bilgisi alınmaz. Mobil uygulamalarda satın alma yoktur; mobil uygulama yalnız abonelik durumunu gösterir. Fatura/belge yasal düzenlemelere uygun olarak düzenlenir.${fatura}`) +
-      p('<strong>3.4 Süre sonu.</strong> Abonelik dönemi veya kampanya biterse hesabınızın erişimi sınırlanabilir (ör. yalnız okuma). Bu durumda verileriniz silinmez; silme yalnız Bölüm 10’daki hâllerde yapılır.'), 'kampanya'),
+      p('<strong>3.4 Süre sonu.</strong> Deneme veya abonelik dönemi biterse hesabınızın erişimi sınırlanabilir (ör. yalnız okuma). Bu durumda verileriniz silinmez; silme yalnız Bölüm 10’daki hâllerde yapılır.'), 'kampanya'),
     section('4. Hizmetin sunumu ve süreklilik', p('Hizmeti özenle ve kesintisiz çalıştırmak için gerekli önlemleri alırız; ancak bakım, güncelleme, altyapı veya üçüncü taraf kaynaklı kısa süreli kesintiler olabilir ve bunlar için önceden bildirim yapmaya çalışırız. Belirli bir kesintisizlik oranı (SLA) taahhüt etmeyiz. Hizmet internet bağlantısı gerektirir. Özellikler zaman içinde değişebilir.')),
     section('5. Veriler ve kişisel veriler', ul([
       '<strong>Verileriniz size aittir.</strong> Sisteme girdiğiniz hasta, müşteri, satış, stok ve diğer kayıtların sahibi sizsiniz; VetApp bu verileri yalnızca hizmeti sunmak ve bu şartlarda yazılı amaçlarla işler.',
@@ -234,12 +235,12 @@ export function sartlarSections(L = LEGAL) {
       `<strong>VetApp:</strong> Bu şartlara, mevzuata veya güvenliğe aykırı kullanımı tespit edersek hesabı, mümkünse önce bildirerek ve gerekçesini belirterek, askıya alabilir veya feshedebiliriz; acil güvenlik durumlarında bildirim sonradan yapılabilir. Hesabınızın askıya alınması hâlinde itirazınızı ${mail(SUPPORT)} adresine iletebilirsiniz.`,
       'Fesih sonrası verileriniz Gizlilik Politikası’ndaki saklama kurallarına tabidir; ödenmiş bir abonelik bedelinin iadesi, fesih sebebine ve ödeme koşullarına göre değerlendirilir.',
     ]), 'fesih'),
-    section('11. Fikri mülkiyet', p('Yazılım, marka, tasarım ve ortak ilaç kataloğunun derlemesi VetApp’e (veya lisans verenlerine) aittir. Size, abonelik/kampanya süresince Hizmeti kendi işletmeniz için kullanmak üzere münhasır olmayan, devredilemez bir kullanım hakkı verilir. Verileriniz bu hükümden etkilenmez.')),
+    section('11. Fikri mülkiyet', p('Yazılım, marka, tasarım ve ortak ilaç kataloğunun derlemesi VetApp’e (veya lisans verenlerine) aittir. Size, deneme/abonelik süresince Hizmeti kendi işletmeniz için kullanmak üzere münhasır olmayan, devredilemez bir kullanım hakkı verilir. Verileriniz bu hükümden etkilenmez.')),
     section('12. Sorumluluğun sınırı', p('Hizmet “olduğu gibi” ve makul özenle sunulur. Kanunen sınırlanamayan sorumluluk (kasıt ve ağır kusur dahil) saklıdır. Bunun dışında, dolaylı zararlardan (kâr kaybı, itibar kaybı, iş durması, üçüncü kişilere ödenen tazminatlar vb.) sorumlu değiliz; doğrudan zararlar için sorumluluğumuz, olayın gerçekleştiği tarihten önceki 12 ayda VetApp’e ödediğiniz abonelik bedeliyle sınırlıdır. Veri girişinin, stok/finans hesaplarının ve mevzuata uygun belge düzeninin doğruluğu, klinik kararları ve ilaç/doz seçimleri sizin sorumluluğunuzdadır; Hizmet hukuki, mali veya tıbbi danışmanlık yerine geçmez. Üçüncü taraf hizmetlerdeki (barındırma, e-posta, Google/Apple, mağazalar) kesintilerden kaynaklanan zararlarda sorumluluğumuz bu Bölüm’deki sınırlarla sınırlıdır.')),
     section('13. Değişiklikler', p('Şartları değiştirebiliriz. Yeni sürüm ve tarih ile yayımlanır; önemli değişiklikleri uygulama içinden veya e-postayla önceden bildiririz. Değişiklikten sonra Hizmeti kullanmaya devam etmeniz yeni şartları kabul ettiğiniz anlamına gelir; kabul etmezseniz hesabınızı kapatabilirsiniz.')),
     section('14. Uygulanacak hukuk ve uyuşmazlık', p(`Bu şartlara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda ${has(L.yetkiliMahkeme) ? e(L.yetkiliMahkeme) : 'Türkiye Cumhuriyeti'} mahkemeleri ve icra daireleri yetkilidir.`)),
     section('15. İletişim', p(`Şartlar hakkında: ${mail(SUPPORT)} · Kişisel veri başvuruları: ${kvkk}`) +
-      p(`<strong>Sürüm geçmişi:</strong> ${e(L.surum)} (${e(trDate(L.guncellemeIso))}): kodla çapraz doğrulama düzeltmeleri; 2.0 (17 Kasım 2026): yedekleme sorumluluğu çelişkisi düzeltildi; kampanya, abonelik/ödeme, hesap silme, barkod katkısı, kullanım kuralları, sorumluluk sınırı (kasıt/ağır kusur hariç) ve uyuşmazlık maddeleri eklendi; 1.0 (Ocak 2025): ilk metin.`)),
+      p(`<strong>Sürüm geçmişi:</strong> ${e(L.surum)} (${e(trDate(L.guncellemeIso))}): kampanya hükmü kaldırıldı; 14 gün ücretsiz deneme ile aylık/yıllık abonelik fiyatları (KDV dahil) yazıldı; 2.0.1 (24 Kasım 2026): kodla çapraz doğrulama düzeltmeleri; 2.0 (17 Kasım 2026): yedekleme sorumluluğu çelişkisi düzeltildi; kampanya, abonelik/ödeme, hesap silme, barkod katkısı, kullanım kuralları, sorumluluk sınırı (kasıt/ağır kusur hariç) ve uyuşmazlık maddeleri eklendi; 1.0 (Ocak 2025): ilk metin.`)),
   ];
 }
 

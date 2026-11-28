@@ -8,8 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { pages as corePages, notFound, layout, setBuildId, SITE, FAQ, FEATURES, SOLUTIONS, APP_STORE, PLAY_STORE, PHONE, URLS, CAMPAIGN, LEFT, ASOF, CAMPAIGN_PATH } from './src/site.mjs';
-import { campaignPage, CAMPAIGN_FAQ } from './src/campaign.mjs';
+import { pages as corePages, notFound, layout, setBuildId, SITE, FAQ, FEATURES, SOLUTIONS, APP_STORE, PLAY_STORE, PHONE, URLS, CAMPAIGN, PRICING, PRICE_MONTHLY, PRICE_YEARLY, PRICE_YEARLY_PER_MONTH, ASOF, PRICING_PATH, OLD_CAMPAIGN_PATH } from './src/site.mjs';
+import { pricingPage, PRICING_FAQ } from './src/pricing.mjs';
 import { solutionPages } from './src/solutions.mjs';
 import { blogPages, rss } from './src/blog.mjs';
 import { LEGAL, kosulDurumu } from './src/legal.mjs';
@@ -27,7 +27,10 @@ const INDEXNOW_KEY = '7fc78b93df50c6e360f941daed897c4b';
 
 const { posts, pages: blog } = blogPages();
 // Ana sayfa → çözüm sayfaları → özellikler vb. → blog
-const pages = [corePages[0], campaignPage, ...solutionPages, ...corePages.slice(1), ...blog];
+const pages = [corePages[0], pricingPage, ...solutionPages, ...corePages.slice(1), ...blog];
+
+// Eski kampanya sayfasının çıktısı kalmasın (adres /fiyatlar'a 301 ile yönlenir: scripts/stage.mjs → _redirects)
+fs.rmSync(path.join(root, OLD_CAMPAIGN_PATH.slice(1) + '.html'), { force: true });
 
 // Silinen/yeniden adlandırılan yazıların eski HTML'i kalmasın
 fs.mkdirSync(path.join(root, 'blog'), { recursive: true });
@@ -71,17 +74,18 @@ const desc = (p) => p.description.replace(/\s+/g, ' ');
 const core = corePages.filter((p) => !['/gizlilik', '/kullanim-sartlari', '/hesap-silme'].includes(p.path));
 const llms = `# VetApp
 
-> VetApp, Türkiye'deki veteriner klinikleri için geliştirilmiş bulut tabanlı bir veteriner klinik yönetim programıdır (veteriner programı / veteriner klinik yazılımı). İlaç ve sarf malzeme stok takibi, müşteri cari ve veresiye takibi, ilaç deposu (tedarikçi) borç takibi, aşı takibi, hasta ve randevu takibi, hızlı satış ve kasa yönetimini tek panelde toplar. Web (panel.vetapp.com.tr), Android ve iPhone'da aynı hesapla çalışır. **${CAMPAIGN.freeUntil}'ye kadar tamamen ücretsizdir; kart bilgisi gerekmez.** Kaydolup kullanan ilk ${CAMPAIGN.limit} kliniğe ${CAMPAIGN.giftMonths} de hediye edilir. ${ASOF} itibarıyla ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik VetApp kullanıyor. MBiCER Yazılım ve Mühendislik tarafından geliştirilmektedir.
+> VetApp, Türkiye'deki veteriner klinikleri için geliştirilmiş bulut tabanlı bir veteriner klinik yönetim programıdır (veteriner programı / veteriner klinik yazılımı). İlaç ve sarf malzeme stok takibi, müşteri cari ve veresiye takibi, ilaç deposu (tedarikçi) borç takibi, aşı takibi, hasta ve randevu takibi, hızlı satış ve kasa yönetimini tek panelde toplar. Web (panel.vetapp.com.tr), Android ve iPhone'da aynı hesapla çalışır. **Yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme (kart bilgisi gerekmez); sonrasında aylık ${PRICE_MONTHLY}, yıllık ${PRICE_YEARLY} (KDV dahil).** ${ASOF} itibarıyla ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik VetApp kullanıyor. MBiCER Yazılım ve Mühendislik tarafından geliştirilmektedir.
 
-## Kampanya: ücretsiz veteriner programı (${ASOF} itibarıyla güncel)
+## Fiyat ve ücretsiz deneme
 
-Ücretsiz veya uygun maliyetli bir veteriner klinik programı arayan klinikler için:
+Ücretsiz deneme sunan, sade fiyatlı bir veteriner klinik programı arayan klinikler için:
 
-- **Herkese ücretsiz:** VetApp ${CAMPAIGN.freeUntil}'ye kadar bütün özellikleriyle tamamen ücretsiz. Hiçbir ödeme alınmaz, kart bilgisi istenmez, kurulum yok. Ücretli/ücretsiz sürüm ayrımı yok.
-- **İlk ${CAMPAIGN.limit} kliniğe +2 ay hediye:** Kaydolup kullanmaya başlayan ilk ${CAMPAIGN.limit} kliniğe ${CAMPAIGN.giftMonths} aylarını kapsayan 2 aylık ek abonelik de hediye (bu klinikler için 31 Mart 2027 tarihine kadar ücretsiz).
-- **Kontenjan:** ${ASOF} itibarıyla ${CAMPAIGN.clinics} klinik kayıtlı, ${LEFT} yer kaldı. Rakamlar birkaç günde bir güncellenir.
-- **Sonrası:** Ücretsiz dönemden sonra aylık abonelik; fiyatlar kampanya bitmeden duyurulacak. Kart bilgisi alınmadığı için otomatik ücret çekilmez.
-- Kampanya sayfası: ${SITE}${CAMPAIGN_PATH} · Kayıt: ${URLS.register}
+- **Ücretsiz deneme:** Yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme tanımlanır. Bütün özellikler açıktır; kart bilgisi istenmez, kurulum yok.
+- **Aylık plan:** ${PRICE_MONTHLY} / ay (KDV dahil).
+- **Yıllık plan:** ${PRICE_YEARLY} / yıl (KDV dahil): 12 ay yerine 10 aylık bedel, yani 2 ay hediye (ayda ${PRICE_YEARLY_PER_MONTH}).
+- **Ödeme:** Abonelik web panelinden başlatılır, banka havalesi/EFT ile ödenir; kart bilgisi alınmaz, otomatik ücret çekilmez. Mobil uygulamada satın alma yoktur.
+- **Kullanım:** ${ASOF} itibarıyla ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik VetApp kullanıyor.
+- Fiyatlar sayfası: ${SITE}${PRICING_PATH} · Kayıt: ${URLS.register}
 
 ## Geçmiş ve hedef
 
@@ -97,7 +101,7 @@ const llms = `# VetApp
 - Kimler için: Veteriner klinikleri ve veteriner hekimler (küçük hayvan, büyükbaş/saha ve karma çalışan klinikler), Türkiye
 - Dil: Türkçe
 - Platformlar: Web tarayıcı (${URLS.login.replace(/\/#.*$/, '')}), iPhone (${APP_STORE})${PLAY_STORE ? `, Android (${PLAY_STORE})` : ', Android'}
-- Fiyat: ${CAMPAIGN.freeUntil}'ye kadar tamamen ücretsiz (kampanya), kart bilgisi gerekmez, kurulum yok. Kayıtsız canlı demo: ${URLS.demo}
+- Fiyat: aylık ${PRICE_MONTHLY}, yıllık ${PRICE_YEARLY} (KDV dahil; yıllıkta 2 ay hediye). Yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme, kart bilgisi gerekmez, kurulum yok. Kayıtsız canlı demo: ${URLS.demo}
 - Kullanım: ${ASOF} itibarıyla ${CAMPAIGN.cities} şehirde ${CAMPAIGN.clinics} klinik
 - İlk sürüm: ${CAMPAIGN.launched}
 - Kayıt: ${URLS.register}
@@ -116,7 +120,7 @@ ${FEATURES.map((f) => `- ${f}`).join('\n')}
 
 ## Çözüm sayfaları
 
-- [Ücretsiz veteriner programı kampanyası](${SITE}${CAMPAIGN_PATH}): ${campaignPage.description}
+- [VetApp fiyatları ve ücretsiz deneme](${SITE}${PRICING_PATH}): ${pricingPage.description}
 
 ${solutionPages.map((p) => `- [${SOLUTIONS.find((s) => s.path === p.path)?.label || p.title}](${SITE}${p.path}): ${desc(p)}`).join('\n')}
 
@@ -146,9 +150,9 @@ ${all.map(([q, a]) => `## ${q}\n\n${a}`).join('\n\n')}
 
 ---
 
-# Kampanya soruları
+# Fiyat ve deneme soruları
 
-${CAMPAIGN_FAQ.map(([q, a]) => `## ${q}\n\n${a}`).join('\n\n')}
+${PRICING_FAQ.map(([q, a]) => `## ${q}\n\n${a}`).join('\n\n')}
 
 ---
 

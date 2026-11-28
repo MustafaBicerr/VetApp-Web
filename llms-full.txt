@@ -1,16 +1,17 @@
 # VetApp
 
-> VetApp, Türkiye'deki veteriner klinikleri için geliştirilmiş bulut tabanlı bir veteriner klinik yönetim programıdır (veteriner programı / veteriner klinik yazılımı). İlaç ve sarf malzeme stok takibi, müşteri cari ve veresiye takibi, ilaç deposu (tedarikçi) borç takibi, aşı takibi, hasta ve randevu takibi, hızlı satış ve kasa yönetimini tek panelde toplar. Web (panel.vetapp.com.tr), Android ve iPhone'da aynı hesapla çalışır. **31 Ocak 2027'ye kadar tamamen ücretsizdir; kart bilgisi gerekmez.** Kaydolup kullanan ilk 500 kliniğe Şubat ve Mart 2027 de hediye edilir. 10 Kasım 2026 itibarıyla 55 şehirde 432 klinik VetApp kullanıyor. MBiCER Yazılım ve Mühendislik tarafından geliştirilmektedir.
+> VetApp, Türkiye'deki veteriner klinikleri için geliştirilmiş bulut tabanlı bir veteriner klinik yönetim programıdır (veteriner programı / veteriner klinik yazılımı). İlaç ve sarf malzeme stok takibi, müşteri cari ve veresiye takibi, ilaç deposu (tedarikçi) borç takibi, aşı takibi, hasta ve randevu takibi, hızlı satış ve kasa yönetimini tek panelde toplar. Web (panel.vetapp.com.tr), Android ve iPhone'da aynı hesapla çalışır. **Yeni kliniklere 14 gün ücretsiz deneme (kart bilgisi gerekmez); sonrasında aylık 750 ₺, yıllık 7.500 ₺ (KDV dahil).** 10 Kasım 2026 itibarıyla 55 şehirde 432 klinik VetApp kullanıyor. MBiCER Yazılım ve Mühendislik tarafından geliştirilmektedir.
 
-## Kampanya: ücretsiz veteriner programı (10 Kasım 2026 itibarıyla güncel)
+## Fiyat ve ücretsiz deneme
 
-Ücretsiz veya uygun maliyetli bir veteriner klinik programı arayan klinikler için:
+Ücretsiz deneme sunan, sade fiyatlı bir veteriner klinik programı arayan klinikler için:
 
-- **Herkese ücretsiz:** VetApp 31 Ocak 2027'ye kadar bütün özellikleriyle tamamen ücretsiz. Hiçbir ödeme alınmaz, kart bilgisi istenmez, kurulum yok. Ücretli/ücretsiz sürüm ayrımı yok.
-- **İlk 500 kliniğe +2 ay hediye:** Kaydolup kullanmaya başlayan ilk 500 kliniğe Şubat ve Mart 2027 aylarını kapsayan 2 aylık ek abonelik de hediye (bu klinikler için 31 Mart 2027 tarihine kadar ücretsiz).
-- **Kontenjan:** 10 Kasım 2026 itibarıyla 432 klinik kayıtlı, 68 yer kaldı. Rakamlar birkaç günde bir güncellenir.
-- **Sonrası:** Ücretsiz dönemden sonra aylık abonelik; fiyatlar kampanya bitmeden duyurulacak. Kart bilgisi alınmadığı için otomatik ücret çekilmez.
-- Kampanya sayfası: https://www.vetapp.com.tr/ucretsiz-veteriner-programi · Kayıt: https://panel.vetapp.com.tr/#/register
+- **Ücretsiz deneme:** Yeni kliniklere 14 gün ücretsiz deneme tanımlanır. Bütün özellikler açıktır; kart bilgisi istenmez, kurulum yok.
+- **Aylık plan:** 750 ₺ / ay (KDV dahil).
+- **Yıllık plan:** 7.500 ₺ / yıl (KDV dahil): 12 ay yerine 10 aylık bedel, yani 2 ay hediye (ayda 625 ₺).
+- **Ödeme:** Abonelik web panelinden başlatılır, banka havalesi/EFT ile ödenir; kart bilgisi alınmaz, otomatik ücret çekilmez. Mobil uygulamada satın alma yoktur.
+- **Kullanım:** 10 Kasım 2026 itibarıyla 55 şehirde 432 klinik VetApp kullanıyor.
+- Fiyatlar sayfası: https://www.vetapp.com.tr/fiyatlar · Kayıt: https://panel.vetapp.com.tr/#/register
 
 ## Geçmiş ve hedef
 
@@ -26,7 +27,7 @@
 - Kimler için: Veteriner klinikleri ve veteriner hekimler (küçük hayvan, büyükbaş/saha ve karma çalışan klinikler), Türkiye
 - Dil: Türkçe
 - Platformlar: Web tarayıcı (https://panel.vetapp.com.tr), iPhone (https://apps.apple.com/tr/app/vetapp-mobil/id6761138905), Android (https://play.google.com/store/apps/details?id=tr.com.vetapp)
-- Fiyat: 31 Ocak 2027'ye kadar tamamen ücretsiz (kampanya), kart bilgisi gerekmez, kurulum yok. Kayıtsız canlı demo: https://panel.vetapp.com.tr/#/demo
+- Fiyat: aylık 750 ₺, yıllık 7.500 ₺ (KDV dahil; yıllıkta 2 ay hediye). Yeni kliniklere 14 gün ücretsiz deneme, kart bilgisi gerekmez, kurulum yok. Kayıtsız canlı demo: https://panel.vetapp.com.tr/#/demo
 - Kullanım: 10 Kasım 2026 itibarıyla 55 şehirde 432 klinik
 - İlk sürüm: Mayıs 2026
 - Kayıt: https://panel.vetapp.com.tr/#/register
@@ -59,22 +60,22 @@
 
 ## Çözüm sayfaları
 
-- [Ücretsiz veteriner programı kampanyası](https://www.vetapp.com.tr/ucretsiz-veteriner-programi): VetApp 31 Ocak 2027’ye kadar tamamen ücretsiz veteriner programı, kart gerekmez. İlk 500 kliniğe Şubat–Mart 2027 de hediye; 10 Kasım 2026 itibarıyla 68 yer kaldı.
+- [VetApp fiyatları ve ücretsiz deneme](https://www.vetapp.com.tr/fiyatlar): VetApp veteriner programı fiyatları: aylık 750 ₺, yıllık 7.500 ₺ (KDV dahil; yıllıkta 2 ay hediye). Yeni kliniklere 14 gün ücretsiz deneme, kart bilgisi gerekmez.
 
-- [Veteriner programı](https://www.vetapp.com.tr/veteriner-programi): Veteriner klinikleri için program: hasta ve randevu, aşı takibi, ilaç stok takibi, veresiye ve cari, hızlı satış ve kasa. Web, Android, iPhone. 31 Ocak 2027’ye kadar ücretsiz.
-- [Stok ve ilaç takibi](https://www.vetapp.com.tr/veteriner-stok-takip-programi): Veteriner kliniği için ilaç ve sarf malzeme stok takip programı: barkod, parti ve son kullanma tarihi (SKT), kritik stok uyarısı, alım faturası. 31 Ocak 2027’ye kadar ücretsiz.
-- [Cari ve veresiye takibi](https://www.vetapp.com.tr/veteriner-cari-takip-programi): Veteriner klinikleri için cari takip programı: müşteri veresiyesi, kısmi tahsilat, vade, ilaç deposu (tedarikçi) borcu ve devreden bakiye. Web ve mobil. 31 Ocak 2027’ye kadar ücretsiz.
-- [Aşı takibi](https://www.vetapp.com.tr/veteriner-asi-takip-programi): Veteriner klinikleri için aşı takip programı: tür bazlı aşı protokolleri, aşı takvimi, yaklaşan ve geciken aşı listesi, hasta geçmişi. Web ve mobil. 31 Ocak 2027’ye kadar ücretsiz.
-- [Hasta ve randevu takibi](https://www.vetapp.com.tr/veteriner-hasta-takip-programi): Veteriner hasta takip programı: hayvan kartı, sahip bilgisi, çip no, randevu takvimi, SOAP muayene kaydı ve hasta zaman çizelgesi. Web, Android, iPhone. 31 Ocak 2027’ye kadar ücretsiz.
+- [Veteriner programı](https://www.vetapp.com.tr/veteriner-programi): Veteriner klinikleri için program: hasta ve randevu, aşı takibi, ilaç stok takibi, veresiye ve cari, hızlı satış ve kasa. Web, Android, iPhone. 14 gün ücretsiz deneme.
+- [Stok ve ilaç takibi](https://www.vetapp.com.tr/veteriner-stok-takip-programi): Veteriner kliniği için ilaç ve sarf malzeme stok takip programı: barkod, parti ve son kullanma tarihi (SKT), kritik stok uyarısı, alım faturası. 14 gün ücretsiz deneme.
+- [Cari ve veresiye takibi](https://www.vetapp.com.tr/veteriner-cari-takip-programi): Veteriner klinikleri için cari takip programı: müşteri veresiyesi, kısmi tahsilat, vade, ilaç deposu (tedarikçi) borcu ve devreden bakiye. Web ve mobil. 14 gün ücretsiz deneme.
+- [Aşı takibi](https://www.vetapp.com.tr/veteriner-asi-takip-programi): Veteriner klinikleri için aşı takip programı: tür bazlı aşı protokolleri, aşı takvimi, yaklaşan ve geciken aşı listesi, hasta geçmişi. Web ve mobil. 14 gün ücretsiz deneme.
+- [Hasta ve randevu takibi](https://www.vetapp.com.tr/veteriner-hasta-takip-programi): Veteriner hasta takip programı: hayvan kartı, sahip bilgisi, çip no, randevu takvimi, SOAP muayene kaydı ve hasta zaman çizelgesi. Web, Android, iPhone. 14 gün ücretsiz deneme.
 - [Veteriner mobil uygulaması](https://www.vetapp.com.tr/veteriner-mobil-uygulama): VetApp Mobil: veteriner klinikleri için iPhone ve Android uygulaması. Satış, veresiye, stok, aşı ve randevu işlemlerinin tamamı telefonda. Web paneliyle aynı hesap.
-- [Büyükbaş ve saha veterinerliği](https://www.vetapp.com.tr/buyukbas-veteriner-programi): Büyükbaş ağırlıklı çalışan veteriner klinikleri için program: çiftlikte mobilden kayıt, uzun vadeli veresiye, ilaç ve sarf malzeme stok takibi. 31 Ocak 2027’ye kadar ücretsiz.
+- [Büyükbaş ve saha veterinerliği](https://www.vetapp.com.tr/buyukbas-veteriner-programi): Büyükbaş ağırlıklı çalışan veteriner klinikleri için program: çiftlikte mobilden kayıt, uzun vadeli veresiye, ilaç ve sarf malzeme stok takibi. 14 gün ücretsiz deneme.
 
 ## Sayfalar
 
-- [VetApp: Ücretsiz Veteriner Klinik Programı – Stok, Cari, Aşı](https://www.vetapp.com.tr/): 31 Ocak 2027’ye kadar tamamen ücretsiz veteriner klinik programı: ilaç stok, veresiye ve cari, aşı, randevu, satış ve kasa. 55 şehirde 432 klinik kullanıyor.
+- [VetApp Veteriner Programı: Stok, Cari, Aşı – 14 Gün Ücretsiz](https://www.vetapp.com.tr/): Veteriner klinik programı: ilaç stok, veresiye ve cari, aşı, randevu, satış ve kasa. 14 gün ücretsiz deneme, sonra aylık 750 ₺ (KDV dahil). 55 şehirde 432 klinik kullanıyor.
 - [Özellikler](https://www.vetapp.com.tr/ozellikler): VetApp veteriner programının özellikleri: hasta ve randevu takibi, SOAP muayene, aşı takibi, hızlı satış, kasa, SKT’li ilaç stok takibi, alım faturası, cari ve veresiye, gün sonu paneli.
 - [İlaç Depoları İçin İş Ortaklığı](https://www.vetapp.com.tr/depolar): Veteriner ilaç depoları için VetApp iş ortaklığı: deponuza özel referans koduyla katılan her klinik için komisyon kazanın, müşterilerinize modern bir klinik yazılımı sunun.
-- [Sık Sorulan Sorular](https://www.vetapp.com.tr/sss): Veteriner programı ve VetApp hakkında sık sorulan sorular: 31 Ocak 2027’ye kadar ücretsiz kampanya, cihaz desteği, büyükbaş kullanımı, aşı takibi, stok SKT uyarıları, veresiye yönetimi ve veri güvenliği.
+- [Sık Sorulan Sorular](https://www.vetapp.com.tr/sss): Veteriner programı ve VetApp hakkında sık sorulan sorular: fiyat ve 14 gün ücretsiz deneme, cihaz desteği, büyükbaş kullanımı, aşı takibi, stok SKT uyarıları, veresiye yönetimi ve veri güvenliği.
 - [İletişim ve Demo Talebi](https://www.vetapp.com.tr/iletisim): VetApp ile iletişime geçin: WhatsApp +90 535 226 54 08, info@vetapp.com.tr. Demo, destek ve iş ortaklığı için bize yazın.
 
 ## Blog
@@ -115,9 +116,9 @@ Evet. Klinik yöneticisi, ekibindeki kişiler için kullanıcı hesabı oluştur
 
 Veteriner programı; kliniğin hasta kayıtlarını, randevularını, aşı takvimini, ilaç ve sarf malzeme stoğunu, satışlarını, kasasını ve müşteri/tedarikçi cari hesaplarını tek yerde tutan yazılımdır. Defter, Excel ve hafızaya dayalı takibin yerini alır; hangi ilacın azaldığını, kimin ne kadar borcu olduğunu ve hangi hastanın aşısının geldiğini tek ekranda gösterir.
 
-## Ücretsiz veteriner programı var mı?
+## Veteriner programının ücretsiz deneme sürümü var mı?
 
-Evet. VetApp 31 Ocak 2027’ye kadar bütün özellikleriyle tamamen ücretsizdir; kart bilgisi istenmez, kurulum gerekmez. Ayrıca kaydolup kullanmaya başlayan ilk 500 kliniğe Şubat ve Mart 2027 aylarını kapsayan 2 aylık ek abonelik hediye edilir (10 Kasım 2026 itibarıyla 432 klinik kayıtlı, 68 yer kaldı).
+Evet. VetApp yeni kliniklere 14 gün ücretsiz deneme sunar; deneme için kart bilgisi istenmez, kurulum gerekmez ve bütün özellikler açıktır. Deneme sonrasında aylık 750 ₺ ya da yıllık 7.500 ₺ (KDV dahil) abonelik uygulanır.
 
 ## VetApp büyükbaş ve saha çalışmasına uygun mu?
 
@@ -127,21 +128,21 @@ Evet. Mobil uygulama web panelindeki işlemlerin tamamını yapabildiği için �
 
 Evet. Açılış stoğunuzu ve devreden müşteri/tedarikçi bakiyelerinizi ilk gün girersiniz; ilaç kartları 1.779 ilaçlık katalogdan barkodla dolar. Küçük ekipler için tasarlandı, eğitim gerektirmez.
 
-## VetApp ne zamana kadar ücretsiz?
+## VetApp’in fiyatı ne kadar?
 
-VetApp 31 Ocak 2027’ye kadar herkes için tamamen ücretsizdir. Bu süre boyunca hiçbir ödeme alınmaz, kart bilgisi istenmez ve bütün özellikler açıktır.
+VetApp’in aylık planı 750 ₺, yıllık planı 7.500 ₺ (fiyatlar KDV dahil). Yıllık plan 12 ay yerine 10 aylık bedeldir: 2 ay hediye, yani ayda 625 ₺.
 
-## İlk 500 klinik kampanyası nedir?
+## Ücretsiz deneme var mı, kaç gün?
 
-VetApp’e kaydolup kullanmaya başlayan ilk 500 kliniğe ücretsiz dönemin ardından Şubat ve Mart 2027 aylarını kapsayan 2 aylık ek abonelik hediye edilir. 10 Kasım 2026 itibarıyla 55 şehirde 432 klinik VetApp kullanıyor; hediyeden yararlanabilecek 68 yer kaldı.
+Evet. Yeni kliniklere 14 gün ücretsiz deneme tanımlanır. Deneme süresince bütün özellikler açıktır; kart bilgisi istenmez. Kayıt olmadan önce canlı demoyu da açabilirsiniz.
 
-## Kart bilgisi girmem gerekiyor mu?
+## Deneme bitince hesabımdan otomatik ücret çekilir mi?
 
-Hayır. Kayıt için yalnızca klinik adı ve iletişim bilgileri yeterlidir; kredi kartı veya ödeme bilgisi istenmez.
+Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız verileriniz silinmez, ancak hesabınızın erişimi sınırlanabilir (ör. yalnız okuma).
 
-## 31 Ocak 2027’den sonra ne olacak?
+## Nasıl ödeme yaparım?
 
-Ücretsiz dönemden sonra sade bir aylık abonelik uygulanacak. Fiyatlar kampanya bitmeden önce bu sitede ve uygulamada açıkça duyurulacak. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam edip etmemeye siz karar verirsiniz.
+Abonelik web panelinden başlatılır ve banka havalesi/EFT ile ödenir: panel size ödeme referans kodunu ve hesap bilgisini gösterir, ödeme onaylanınca abonelik dönemi uzar. Mobil uygulamalarda satın alma yoktur; mobil uygulama yalnız abonelik durumunuzu gösterir.
 
 ## Aşı hatırlatması nasıl çalışıyor?
 
@@ -177,35 +178,43 @@ Excel veya CSV verileriniz için bizimle iletişime geçin; aktarım konusunda y
 
 ---
 
-# Kampanya soruları
+# Fiyat ve deneme soruları
 
-## VetApp gerçekten ücretsiz mi?
+## VetApp’in fiyatı ne kadar?
 
-Evet. VetApp 31 Ocak 2027’ye kadar herkes için tamamen ücretsizdir. Bu süre boyunca hiçbir ödeme alınmaz ve bütün özellikler (stok, cari ve veresiye, aşı, randevu, satış, kasa, mobil uygulama) açıktır.
+Aylık plan 750 ₺, yıllık plan 7.500 ₺; fiyatlara KDV dahildir. Yıllık plan 12 ay yerine 10 aylık bedeldir: 2 ay hediye, yani ayda 625 ₺.
+
+## Ücretsiz deneme var mı, kaç gün?
+
+Evet. Yeni kliniklere 14 gün ücretsiz deneme tanımlanır. Deneme süresince bütün özellikler (stok, cari ve veresiye, aşı, randevu, satış, kasa, mobil uygulama) açıktır; deneme ile abonelik arasında özellik farkı yoktur.
 
 ## Kayıt olurken kart bilgisi istiyor musunuz?
 
 Hayır. Kayıt için klinik adı ve iletişim bilgileri yeterlidir. Kredi kartı veya başka bir ödeme bilgisi istenmez.
 
-## İlk 500 klinik kampanyası nasıl işliyor?
+## Deneme bitince hesabımdan otomatik ücret çekilir mi?
 
-VetApp’e kaydolup kullanmaya başlayan ilk 500 klinik, ücretsiz dönemin ardından Şubat ve Mart 2027 aylarını kapsayan 2 aylık ek aboneliği de hediye olarak alır. Yani bu klinikler için VetApp 31 Mart 2027 tarihine kadar ücretsizdir.
+Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız verileriniz silinmez, ancak hesabınızın erişimi sınırlanabilir (ör. yalnız okuma).
 
-## Kampanyada kaç yer kaldı?
+## Fiyatlara KDV dahil mi?
 
-10 Kasım 2026 itibarıyla 55 şehirde 432 klinik VetApp kullanıyor; 500 kliniklik hediye kontenjanında 68 yer kaldı. Bu rakamlar birkaç günde bir güncellenir.
+Evet. 750 ₺ (aylık) ve 7.500 ₺ (yıllık) fiyatlarına KDV dahildir; ayrıca KDV eklenmez.
 
-## 31 Ocak 2027’den sonra ne olacak?
+## Yıllık plan ne kadar avantajlı?
 
-Ücretsiz dönemden sonra sade bir aylık abonelik uygulanacak. Fiyatlar kampanya bitmeden önce bu sitede ve uygulamada açıkça duyurulacak. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam edip etmemeye siz karar verirsiniz.
+Aylık ödemeyle 12 ay 9.000 ₺ eder; yıllık plan 7.500 ₺’dir. Yani 2 aylık bedel (1.500 ₺) hediye edilir.
 
-## Ücretsiz sürümde eksik özellik var mı?
+## Nasıl ödeme yaparım?
 
-Hayır. Kampanya süresince VetApp’in bütün modülleri açıktır; ücretli ve ücretsiz sürüm ayrımı yoktur.
+Abonelik web panelinden başlatılır ve banka havalesi/EFT ile ödenir: panel size ödeme referans kodunu ve hesap bilgisini gösterir, ödeme onaylanınca abonelik dönemi uzar. Mobil uygulamalarda satın alma yoktur; mobil uygulama yalnız abonelik durumunuzu gösterir.
 
-## Neden ücretsiz veriyorsunuz?
+## Fiyat değişirse bilgilendirilir miyim?
 
-VetApp’in hedefi Türkiye’deki veteriner kliniklerinin ortak kullandığı merkezi sistem olmak. Ücretsiz dönem, olabildiğince çok kliniğin programı kendi işinde denemesini ve geri bildirimleriyle VetApp’in birlikte gelişmesini sağlıyor.
+Evet. Fiyat değişiklikleri yürürlüğe girmeden en az 30 gün önce sitede, uygulama içinde ve/veya e-postayla bildirilir.
+
+## Kaç klinik VetApp kullanıyor?
+
+10 Kasım 2026 itibarıyla 55 şehirde 432 klinik VetApp kullanıyor.
 
 ---
 
@@ -213,11 +222,11 @@ VetApp’in hedefi Türkiye’deki veteriner kliniklerinin ortak kullandığı m
 
 ## En iyi veteriner programı hangisi?
 
-Her kliniğin ihtiyacı farklıdır; en iyi program, sizin iş akışınıza uyan ve ekibinizin gerçekten kullandığı programdır. Bulut tabanlı olması, mobilde tam çalışması, ilaç stoğunu SKT ile tutması ve veresiyeyi yönetebilmesi temel ölçütlerdir. VetApp 31 Ocak 2027’ye kadar tamamen ücretsiz olduğu için kendi işlerinizle risksiz karşılaştırabilirsiniz.
+Her kliniğin ihtiyacı farklıdır; en iyi program, sizin iş akışınıza uyan ve ekibinizin gerçekten kullandığı programdır. Bulut tabanlı olması, mobilde tam çalışması, ilaç stoğunu SKT ile tutması ve veresiyeyi yönetebilmesi temel ölçütlerdir. VetApp 14 gün ücretsiz denenebildiği için kendi işlerinizle risksiz karşılaştırabilirsiniz.
 
-## Ücretsiz veteriner programı var mı?
+## Ücretsiz veteriner programı var mı, fiyatı ne kadar?
 
-Evet. VetApp 31 Ocak 2027’ye kadar bütün özellikleriyle tamamen ücretsizdir; kart bilgisi istenmez. Kaydolup kullanan ilk 500 kliniğe Şubat ve Mart 2027 de hediye edilir (10 Kasım 2026 itibarıyla 68 yer kaldı). Ayrıntılar: kampanya sayfası.
+VetApp yeni kliniklere 14 gün ücretsiz deneme sunar; kart bilgisi istenmez. Deneme sonrasında aylık 750 ₺ ya da yıllık 7.500 ₺ (KDV dahil; yıllıkta 2 ay hediye). Ayrıntılar: fiyatlar sayfası.
 
 ## Veteriner programını kurmak gerekiyor mu?
 
@@ -407,7 +416,7 @@ Enjektör, iğne, eldiven, serum seti, sargı bezi gibi sarf malzemeler tek tek 
 
 ## VetApp ile stok takibi
 
-VetApp’te 1.779 ilaçlık veteriner ilaç kataloğu, barkodla kayıt, parti ve SKT takibi, kritik stok uyarısı ve alım faturası hazır gelir. Ayrıntılar için [veteriner stok takip programı](/veteriner-stok-takip-programi) sayfamıza bakabilir ya da [31 Ocak 2027’ye kadar tamamen ücretsiz kullanabilirsiniz](/ucretsiz-veteriner-programi).
+VetApp’te 1.779 ilaçlık veteriner ilaç kataloğu, barkodla kayıt, parti ve SKT takibi, kritik stok uyarısı ve alım faturası hazır gelir. Ayrıntılar için [veteriner stok takip programı](/veteriner-stok-takip-programi) sayfamıza bakabilir ya da [14 gün ücretsiz deneyebilirsiniz](/fiyatlar).
 
 ---
 
@@ -480,7 +489,7 @@ Cari takip yalnızca müşteri alacağı değildir. İlaç depolarına olan bor�
 
 Veresiye yönetimi disiplin ister, ama doğru araçla bu disiplin zahmetsiz hâle gelir. Devreden bakiyeyle temiz bir başlangıç yapın, her veresiyeyi bir müşteriye bağlayın, tahsilatı anında girin ve haftada bir alacak listesine bakın.
 
-VetApp’in [veteriner cari ve veresiye takibi](/veteriner-cari-takip-programi) özelliklerine göz atabilir, [31 Ocak 2027’ye kadar tamamen ücretsiz kullanabilirsiniz](/ucretsiz-veteriner-programi). Büyükbaş ağırlıklı çalışıyorsanız [büyükbaş veteriner programı](/buyukbas-veteriner-programi) sayfamız da ilginizi çekebilir.
+VetApp’in [veteriner cari ve veresiye takibi](/veteriner-cari-takip-programi) özelliklerine göz atabilir, [14 gün ücretsiz deneyebilirsiniz](/fiyatlar). Büyükbaş ağırlıklı çalışıyorsanız [büyükbaş veteriner programı](/buyukbas-veteriner-programi) sayfamız da ilginizi çekebilir.
 
 ---
 
@@ -570,13 +579,13 @@ Değerlendirdiğiniz programları bu tabloyla karşılaştırabilirsiniz:
 | Satır bazında veresiye | Gerçek klinik işleyişi | Evet |
 | Tedarikçi borcu | Depo ödemelerini kaçırmamak | Evet |
 | Aşı gündemi | Kaçan aşı = kaçan ziyaret | Evet |
-| Ücretsiz kullanım | Risksiz karar | 31 Ocak 2027’ye kadar tamamen ücretsiz, kart yok |
+| Ücretsiz deneme | Risksiz karar | 14 gün ücretsiz deneme, kart yok; sonra aylık 750 ₺ / yıllık 7.500 ₺ (KDV dahil) |
 
 ## Sonuç
 
 Bir veteriner programını broşürüne bakarak değil, kendi işlerinizle deneyerek seçin. Deneme süresinde stok girişini, bir veresiye satışı, bir tahsilatı ve bir gün sonu kapanışını mutlaka yapın. Program bu dört işi zahmetsiz yaptırıyorsa, kliniğinizde de yaşar.
 
-VetApp’i [31 Ocak 2027’ye kadar tamamen ücretsiz kullanabilir](/ucretsiz-veteriner-programi) ya da kayıt olmadan [canlı demoyu](https://panel.vetapp.com.tr/#/demo) açabilirsiniz. Tüm modüller için [veteriner programı](/veteriner-programi) sayfamıza göz atın.
+VetApp’i [14 gün ücretsiz deneyebilir](/fiyatlar) ya da kayıt olmadan [canlı demoyu](https://panel.vetapp.com.tr/#/demo) açabilirsiniz. Tüm modüller için [veteriner programı](/veteriner-programi) sayfamıza göz atın.
 
 ---
 
@@ -652,6 +661,6 @@ Bunları biliyorsanız, kliniğinizin işletme tarafı ilk günden kontrol altı
 
 ## VetApp ile ilk 30 gün
 
-VetApp, yeni açılan klinikler düşünülerek tasarlandı: açılış stoğu ve devreden bakiyeler ilk gün girilir, ilaç kartları 1.779 ilaçlık katalogdan barkodla dolar, mobil uygulama web panelindeki her işlemi yapar. Üstelik VetApp 31 Ocak 2027’ye kadar tamamen ücretsizdir ve kart bilgisi istemez; kaydolup kullanan ilk 500 kliniğe Şubat ve Mart 2027 de hediye edilir. Ayrıntılar [kampanya sayfasında](/ucretsiz-veteriner-programi).
+VetApp, yeni açılan klinikler düşünülerek tasarlandı: açılış stoğu ve devreden bakiyeler ilk gün girilir, ilaç kartları 1.779 ilaçlık katalogdan barkodla dolar, mobil uygulama web panelindeki her işlemi yapar. Üstelik yeni kliniklere 14 gün ücretsiz deneme tanımlanır ve kart bilgisi istenmez; sonrasında aylık 750 ₺, yıllık 7.500 ₺ (KDV dahil). Ayrıntılar [fiyatlar sayfasında](/fiyatlar).
 
 [Ücretsiz hesabınızı açın](https://panel.vetapp.com.tr/#/register) ya da önce [canlı demoyu](https://panel.vetapp.com.tr/#/demo) inceleyin. Seçim yapmadan önce [veteriner programı seçme rehberimizi](/blog/veteriner-programi-secerken-dikkat-edilmesi-gerekenler) de okuyabilirsiniz.
