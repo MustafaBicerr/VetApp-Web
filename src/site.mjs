@@ -132,7 +132,7 @@ export const FAQ = [
     items: [
       ['VetApp’in fiyatı ne kadar?', `VetApp’in aylık planı ${PRICE_MONTHLY}, yıllık planı ${PRICE_YEARLY} (fiyatlar ${PRICING.vat}). Yıllık plan 12 ay yerine 10 aylık bedeldir: 2 ay hediye, yani ayda ${PRICE_YEARLY_PER_MONTH}.`],
       ['Ücretsiz deneme var mı, kaç gün?', `Evet. Yeni kliniklere ${PRICING.trialDays} gün ücretsiz deneme tanımlanır. Deneme süresince bütün özellikler açıktır; kart bilgisi istenmez. Kayıt olmadan önce canlı demoyu da açabilirsiniz.`],
-      ['Deneme bitince hesabımdan otomatik ücret çekilir mi?', 'Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız verileriniz silinmez, ancak hesabınızın erişimi sınırlanabilir (ör. yalnız okuma).'],
+      ['Deneme bitince hesabımdan otomatik ücret çekilir mi?', 'Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız hesabınızda işlem yapılamaz: yalnız abonelik ekranı açık kalır; verileriniz silinmez.'],
       ['Nasıl ödeme yaparım?', 'Abonelik web panelinden başlatılır ve banka havalesi/EFT ile ödenir: panel size ödeme referans kodunu ve hesap bilgisini gösterir, ödeme onaylanınca abonelik dönemi uzar. Mobil uygulamalarda satın alma yoktur; mobil uygulama yalnız abonelik durumunuzu gösterir.'],
     ],
   },
