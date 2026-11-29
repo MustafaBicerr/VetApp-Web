@@ -138,7 +138,7 @@ Evet. Yeni kliniklere 14 gün ücretsiz deneme tanımlanır. Deneme süresince b
 
 ## Deneme bitince hesabımdan otomatik ücret çekilir mi?
 
-Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız verileriniz silinmez, ancak hesabınızın erişimi sınırlanabilir (ör. yalnız okuma).
+Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız hesabınızda işlem yapılamaz: yalnız abonelik ekranı açık kalır; verileriniz silinmez.
 
 ## Nasıl ödeme yaparım?
 
@@ -194,7 +194,7 @@ Hayır. Kayıt için klinik adı ve iletişim bilgileri yeterlidir. Kredi kartı
 
 ## Deneme bitince hesabımdan otomatik ücret çekilir mi?
 
-Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız verileriniz silinmez, ancak hesabınızın erişimi sınırlanabilir (ör. yalnız okuma).
+Hayır. Kart bilgisi alınmadığı için hesabınızdan otomatik ücret çekilmez; devam etmek için siz abonelik başlatırsınız. Abonelik başlatmazsanız hesabınızda işlem yapılamaz: yalnız abonelik ekranı açık kalır; verileriniz silinmez.
 
 ## Fiyatlara KDV dahil mi?
 

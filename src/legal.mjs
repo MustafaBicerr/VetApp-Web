@@ -22,8 +22,8 @@ export const YURT_DISI_GUVENCE = {
 
 export const LEGAL = {
   // ───────── sürüm ─────────
-  surum: '2.1',
-  guncellemeIso: '2026-11-28', // "Son güncelleme" tarihi: yayın günü güncelleyin (sitemap lastmod da buradan gelir)
+  surum: '2.2',
+  guncellemeIso: '2026-11-29', // "Son güncelleme" tarihi: yayın günü güncelleyin (sitemap lastmod da buradan gelir)
 
   // ───────── VetApp kimliği (karar 3 a: mevcut işletmenin unvanı, adresi, vergi numarası) · SAHİP VERECEK ─────────
   unvan: 'MBiCER Yazılım ve Mühendislik',                       // Tam unvan (öneri: alt bilgideki "MBiCER Yazılım ve Mühendislik"; vergi levhasıyla doğrulayın)
